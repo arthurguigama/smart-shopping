@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#176b4d">
+  <meta name="description" content="Sua lista de compras simples, inteligente e offline.">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/style.css">
+  <title>Smart Shopping</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Smart Shopping">
+        <span class="brand-mark">🛒</span>
+        <span><strong>Smart Shopping</strong><small data-i18n="tagline">Sua compra, sob controle.</small></span>
+      </a>
+      <div class="header-actions">
+        <select id="languageSelect" class="language-select" aria-label="Language">
+          <option value="pt">🇧🇷 PT</option>
+          <option value="en">🇺🇸 EN</option>
+          <option value="es">🇪🇸 ES</option>
+        </select>
+        <button id="themeButton" class="icon-button" type="button" aria-label="Toggle theme">☾</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="welcome-row">
+        <div>
+          <p class="eyebrow" data-i18n="yourList">SUA LISTA</p>
+          <h1 data-i18n="shoppingList">Lista de compras</h1>
+          <p class="muted" data-i18n="subtitle">Organize seus produtos e acompanhe os gastos.</p>
+        </div>
+        <button id="clearBoughtButton" class="text-button" type="button" data-i18n="clearBought">Limpar comprados</button>
+      </section>
+
+      <section class="summary-grid" aria-label="Shopping summary">
+        <article class="summary-card total-card">
+          <span class="summary-label" data-i18n="totalPlanned">Total geral</span>
+          <strong id="grandTotal">R$ 0,00</strong>
+          <span class="summary-note" data-i18n="allItems">Todos os produtos</span>
+        </article>
+        <article class="summary-card">
+          <span class="summary-label" data-i18n="inCart">No carrinho</span>
+          <strong id="cartTotal">R$ 0,00</strong>
+          <span class="summary-note" id="cartCount">0 produtos</span>
+        </article>
+        <article class="summary-card">
+          <span class="summary-label" data-i18n="stillToBuy">Falta comprar</span>
+          <strong id="remainingTotal">R$ 0,00</strong>
+          <span class="summary-note" id="remainingCount">0 produtos</span>
+        </article>
+      </section>
+
+      <section class="progress-panel">
+        <div class="progress-top">
+          <span data-i18n="shoppingProgress">Progresso das compras</span>
+          <strong id="progressText">0%</strong>
+        </div>
+        <div class="progress-track"><div id="progressBar" class="progress-fill"></div></div>
+      </section>
+
+      <section class="add-panel">
+        <div class="section-heading">
+          <div><p class="eyebrow" data-i18n="newProduct">NOVO PRODUTO</p><h2 data-i18n="addToList">Adicionar à lista</h2></div>
+        </div>
+        <form id="productForm" class="product-form">
+          <label class="photo-picker" for="productPhoto">
+            <span id="photoPreview" class="photo-preview">＋</span>
+            <span data-i18n="addPhoto">Adicionar foto</span>
+            <input id="productPhoto" type="file" accept="image/*" capture="environment">
+          </label>
+          <div class="form-fields">
+            <label class="field full"><span data-i18n="productName">Nome do produto</span><input id="productName" required maxlength="70" placeholder="Ex.: Leite integral"></label>
+            <label class="field"><span data-i18n="category">Categoria</span>
+              <select id="productCategory">
+                <option value="groceries" data-i18n="catGroceries">Mercearia</option>
+                <option value="produce" data-i18n="catProduce">Hortifruti</option>
+                <option value="meat" data-i18n="catMeat">Carnes</option>
+                <option value="dairy" data-i18n="catDairy">Laticínios</option>
+                <option value="drinks" data-i18n="catDrinks">Bebidas</option>
+                <option value="cleaning" data-i18n="catCleaning">Limpeza</option>
+                <option value="personal" data-i18n="catPersonal">Higiene</option>
+                <option value="other" data-i18n="catOther">Outros</option>
+              </select>
+            </label>
+            <label class="field"><span data-i18n="quantity">Quantidade</span><input id="productQuantity" type="number" min="0.01" step="0.01" value="1" required></label>
+            <label class="field"><span data-i18n="unit">Unidade</span>
+              <select id="productUnit">
+                <option value="un">un.</option><option value="kg">kg</option><option value="g">g</option>
+                <option value="l">L</option><option value="ml">ml</option><option value="pack" data-i18n="unitPack">pacote</option>
+                <option value="box" data-i18n="unitBox">caixa</option>
+              </select>
+            </label>
+            <label class="field"><span data-i18n="unitPrice">Preço unitário</span><div class="input-prefix"><span id="currencyPrefix">R$</span><input id="productPrice" type="number" min="0" step="0.01" placeholder="0,00" required></div></label>
+            <div class="field subtotal-field"><span data-i18n="itemSubtotal">Subtotal do item</span><strong id="formSubtotal">R$ 0,00</strong></div>
+            <button class="primary-button full" type="submit"><span>＋</span><span data-i18n="addProduct">Adicionar produto</span></button>
+          </div>
+        </form>
+      </section>
+
+      <section class="items-section">
+        <div class="list-heading">
+          <div><h2 data-i18n="yourItems">Seus produtos</h2><span class="muted" id="itemCount">0 produtos</span></div>
+          <input id="searchInput" class="search-input" type="search" data-i18n-placeholder="search" placeholder="Buscar produto...">
+        </div>
+        <div class="shopping-columns">
+          <section class="items-column">
+            <div class="column-title"><h3><span class="status-dot pending"></span><span data-i18n="toBuy">Lista</span></h3><span id="pendingBadge" class="count-badge">0</span></div>
+            <div id="pendingItems" class="item-list"></div>
+            <p id="pendingEmpty" class="empty-state" data-i18n="emptyPending">Nenhum produto pendente. Adicione algo à sua lista!</p>
+          </section>
+          <section class="items-column cart-column">
+            <div class="column-title"><h3><span class="status-dot done"></span><span data-i18n="cart">Carrinho</span></h3><span id="boughtBadge" class="count-badge green">0</span></div>
+            <div id="boughtItems" class="item-list"></div>
+            <p id="boughtEmpty" class="empty-state" data-i18n="emptyCart">Seu carrinho ainda está vazio.</p>
+          </section>
+        </div>
+      </section>
+    </main>
+    <footer><span>🛒 Smart Shopping</span><span data-i18n="localData">Seus dados ficam neste dispositivo.</span></footer>
+  </div>
+
+  <template id="itemTemplate">
+    <article class="product-card">
+      <div class="product-image"></div>
+      <div class="product-info">
+        <strong class="item-name"></strong>
+        <span class="item-meta"></span>
+        <span class="item-unit-price"></span>
+      </div>
+      <div class="product-right">
+        <strong class="item-subtotal"></strong>
+        <div class="item-actions">
+          <button class="small-action toggle-cart" type="button"></button>
+          <button class="small-action edit-item" type="button" aria-label="Edit">✎</button>
+          <button class="small-action delete-item" type="button" aria-label="Delete">×</button>
+        </div>
+      </div>
+    </article>
+  </template>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./js/app.js"></script>
+</body>
+</html>
